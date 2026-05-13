@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blade & Stone Barbershop | Broomfield's Premier Grooming Experience</title>
+<meta name="description" content="Blade & Stone is Broomfield's premier barbershop. Expert cuts, hot towel shaves, and beard sculpting. Book your appointment online today.">
+<meta name="keywords" content="barbershop Broomfield, haircut Broomfield CO, beard trim Broomfield, hot towel shave, mens grooming Broomfield Colorado">
+<meta property="og:title" content="Blade & Stone Barbershop — Broomfield, CO">
+<meta property="og:description" content="Broomfield's premier barbershop. Expert cuts, hot towel shaves, and beard sculpting.">
+<meta property="og:type" content="business.business">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bladeandstone.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg:#0a0a0a; --bg2:#111; --surface:#171717; --surface2:#1f1f1f;
+  --border:rgba(255,255,255,0.08); --accent:#2563eb; --accent2:#3b82f6;
+  --accent-glow:rgba(37,99,235,0.25); --text:#f0f0f0; --text-muted:#8a8a8a;
+  --text-dim:#444; --white:#fff;
+}
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:'Outfit',sans-serif; overflow-x:hidden; cursor:none; }
+
+/* CURSOR */
+.cursor { position:fixed; width:8px; height:8px; background:var(--accent); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
+.cursor-ring { position:fixed; width:32px; height:32px; border:1px solid rgba(37,99,235,0.5); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all 0.12s ease; }
+.cursor-ring.active { width:48px; height:48px; background:rgba(37,99,235,0.06); }
+
+/* LIVE CHAT */
+.chat-widget { position:fixed; bottom:2rem; right:2rem; z-index:900; }
+.chat-btn { width:56px; height:56px; background:var(--accent); border-radius:50%; border:none; cursor:none; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(37,99,235,0.4); transition:transform 0.25s; animation:chatPulse 3s infinite; }
+.chat-btn:hover { transform:scale(1.1); }
+.chat-btn-icon { width:22px; height:22px; display:flex; flex-direction:column; gap:3px; align-items:center; justify-content:center; }
+.chat-btn-icon span { display:block; width:14px; height:2px; background:white; border-radius:2px; }
+.chat-btn-icon span:last-child { width:10px; }
+@keyframes chatPulse { 0%,100%{box-shadow:0 4px 20px rgba(37,99,235,0.4);} 50%{box-shadow:0 4px 30px rgba(37,99,235,0.7);} }
+.chat-popup { position:absolute; bottom:70px; right:0; width:300px; background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:none; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+.chat-popup.open { display:block; animation:slideUp 0.3s ease; }
+@keyframes slideUp { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
+.chat-header { background:var(--accent); padding:1rem 1.2rem; display:flex; align-items:center; gap:0.8rem; }
+.chat-avatar { width:36px; height:36px; background:rgba(255,255,255,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.chat-avatar-icon { width:16px; height:16px; border:2px solid white; border-radius:50%; }
+.chat-name { font-size:0.88rem; font-weight:600; color:white; }
+.chat-status { font-size:0.7rem; color:rgba(255,255,255,0.7); }
+.chat-body { padding:1rem; display:flex; flex-direction:column; gap:0.8rem; }
+.chat-msg { background:var(--surface2); border-radius:8px; padding:0.7rem 0.9rem; font-size:0.82rem; color:var(--text-muted); line-height:1.5; max-width:85%; }
+.chat-msg.blue { background:rgba(37,99,235,0.15); border:1px solid rgba(37,99,235,0.2); color:var(--accent2); }
+.chat-input-row { display:flex; gap:0.5rem; padding:0 1rem 1rem; }
+.chat-input { flex:1; background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:0.6rem 0.8rem; font-family:'Outfit',sans-serif; font-size:0.82rem; color:var(--text); outline:none; }
+.chat-send { background:var(--accent); color:white; border:none; border-radius:6px; padding:0.6rem 0.9rem; font-size:0.8rem; font-weight:600; cursor:none; }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:500; padding:1.4rem 5rem; display:flex; justify-content:space-between; align-items:center; transition:all 0.4s; }
+nav.scrolled { background:rgba(10,10,10,0.97); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:0.9rem 5rem; }
+.nav-logo { text-decoration:none; }
+.nav-logo-main { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--white); letter-spacing:0.12em; }
+.nav-logo-main span { color:var(--accent2); }
+.nav-logo-sub { font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--text-dim); margin-top:0.1rem; }
+.nav-links { display:flex; gap:2.5rem; list-style:none; align-items:center; }
+.nav-links a { font-size:0.82rem; color:var(--text-muted); text-decoration:none; letter-spacing:0.04em; transition:color 0.25s; }
+.nav-links a:hover { color:var(--accent2); }
+.nav-book { background:var(--accent) !important; color:white !important; padding:0.5rem 1.3rem; border-radius:4px; font-weight:600 !important; transition:background 0.25s !important; }
+.nav-book:hover { background:var(--accent2) !important; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:none; padding:4px; }
+.hamburger span { display:block; width:22px; height:2px; background:var(--text-muted); border-radius:2px; }
+.mobile-menu { display:none; position:fixed; inset:0; background:rgba(10,10,10,0.99); z-index:400; flex-direction:column; align-items:center; justify-content:center; gap:2rem; }
+.mobile-menu.open { display:flex; }
+.mobile-menu a { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:var(--text-muted); text-decoration:none; letter-spacing:0.1em; transition:color 0.25s; }
+.mobile-menu a:hover { color:var(--accent2); }
+.mobile-menu .mob-book { background:var(--accent); color:white !important; padding:0.6rem 2rem; border-radius:4px; }
+.close-menu { position:absolute; top:1.5rem; right:1.5rem; font-size:1.5rem; color:var(--text-muted); cursor:none; background:none; border:none; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px);} to{opacity:1;transform:translateY(0);} }
+@keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+
+/* HERO */
+#home { min-height:100vh; position:relative; display:flex; align-items:center; overflow:hidden; }
+.hero-bg { position:absolute; inset:0; background:linear-gradient(135deg,#0a0a0a 0%,#080d1a 100%); }
+.hero-lines { position:absolute; inset:0; opacity:0.03; background-image:repeating-linear-gradient(0deg,#fff 0,#fff 1px,transparent 1px,transparent 60px),repeating-linear-gradient(90deg,#fff 0,#fff 1px,transparent 1px,transparent 60px); }
+.hero-glow { position:absolute; top:-20%; right:-10%; width:800px; height:800px; background:radial-gradient(circle,rgba(37,99,235,0.1) 0%,transparent 70%); pointer-events:none; }
+.hero-inner { position:relative; z-index:1; max-width:1200px; margin:0 auto; width:100%; padding:8rem 5rem 5rem; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+.hero-tag { font-size:0.7rem; font-weight:600; letter-spacing:0.25em; text-transform:uppercase; color:var(--accent2); margin-bottom:1.5rem; display:flex; align-items:center; gap:0.8rem; animation:fadeUp 0.8s ease both; }
+.hero-tag::before { content:''; width:30px; height:1px; background:var(--accent2); }
+.hero-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(4rem,8vw,7rem); line-height:0.95; letter-spacing:0.03em; color:var(--white); margin-bottom:1.5rem; animation:fadeUp 0.8s 0.15s ease both; opacity:0; }
+.hero-title .blue { color:var(--accent2); }
+.hero-desc { font-size:1rem; line-height:1.8; color:var(--text-muted); font-weight:300; max-width:440px; margin-bottom:2.5rem; animation:fadeUp 0.8s 0.3s ease both; opacity:0; }
+.hero-actions { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp 0.8s 0.45s ease both; opacity:0; }
+.btn-primary { background:var(--accent); color:white; font-family:'Outfit',sans-serif; font-size:0.88rem; font-weight:600; padding:0.85rem 2rem; border-radius:4px; text-decoration:none; border:none; cursor:none; letter-spacing:0.06em; transition:background 0.25s,transform 0.2s; box-shadow:0 0 30px rgba(37,99,235,0.3); }
+.btn-primary:hover { background:var(--accent2); transform:translateY(-2px); }
+.btn-ghost { color:var(--text-muted); font-size:0.88rem; padding:0.85rem 1.6rem; text-decoration:none; border:1px solid var(--border); border-radius:4px; letter-spacing:0.04em; transition:all 0.25s; }
+.btn-ghost:hover { color:var(--text); border-color:rgba(255,255,255,0.2); }
+.hero-right { animation:fadeUp 0.8s 0.5s ease both; opacity:0; }
+.hero-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:2rem; position:relative; overflow:hidden; }
+.hero-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent); }
+.barber-pole { display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border); }
+.pole { width:12px; height:60px; border-radius:6px; background:repeating-linear-gradient(45deg,var(--accent2) 0,var(--accent2) 4px,#222 4px,#222 8px,#c0c0c0 8px,#c0c0c0 12px,#222 12px,#222 16px); flex-shrink:0; }
+.pole-title { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--white); letter-spacing:0.1em; }
+.pole-sub { font-size:0.72rem; color:var(--text-muted); margin-top:0.2rem; letter-spacing:0.08em; }
+.next-slot { background:var(--surface2); border-radius:8px; padding:1rem 1.2rem; margin-bottom:1rem; display:flex; align-items:center; justify-content:space-between; }
+.slot-label { font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim); margin-bottom:0.2rem; }
+.slot-time { font-size:0.95rem; font-weight:600; color:var(--white); }
+.slot-badge { background:rgba(37,99,235,0.15); border:1px solid rgba(37,99,235,0.3); color:var(--accent2); font-size:0.65rem; font-weight:600; padding:0.2rem 0.6rem; border-radius:3px; letter-spacing:0.06em; }
+.barbers-row { display:flex; gap:0.8rem; margin-bottom:1.5rem; flex-wrap:wrap; }
+.barber-chip { display:flex; align-items:center; gap:0.5rem; background:var(--surface2); border:1px solid var(--border); border-radius:50px; padding:0.4rem 0.8rem; }
+.barber-dot { width:8px; height:8px; border-radius:50%; background:#22c55e; flex-shrink:0; }
+.barber-dot.busy { background:#ef4444; }
+.barber-name { font-size:0.72rem; color:var(--text-muted); }
+.book-now-btn { width:100%; background:var(--accent); color:white; font-family:'Outfit',sans-serif; font-size:0.88rem; font-weight:600; padding:0.85rem; border-radius:6px; border:none; cursor:none; letter-spacing:0.06em; transition:background 0.25s; }
+.book-now-btn:hover { background:var(--accent2); }
+.float-review { position:absolute; bottom:-1.5rem; left:-1.5rem; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:0.8rem 1rem; animation:float 3s ease-in-out infinite; box-shadow:0 8px 30px rgba(0,0,0,0.4); }
+.review-stars { color:var(--accent2); font-size:0.75rem; margin-bottom:0.2rem; }
+.review-txt { font-size:0.72rem; color:var(--text-muted); font-weight:500; }
+.review-src { font-size:0.6rem; color:var(--text-dim); margin-top:0.1rem; }
+
+/* SHARED */
+.section-tag { font-size:0.7rem; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent2); margin-bottom:0.8rem; display:flex; align-items:center; gap:0.6rem; }
+.section-tag::before { content:''; width:24px; height:1px; background:var(--accent); }
+.section-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,5vw,4rem); color:var(--white); letter-spacing:0.03em; line-height:1; }
+.section-title em { font-style:normal; color:var(--accent2); }
+
+/* SERVICES */
+#services { padding:9rem 5rem; background:var(--bg2); }
+.services-inner { max-width:1200px; margin:0 auto; }
+.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:3.5rem; }
+.service-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:2rem; position:relative; overflow:hidden; transition:all 0.35s; }
+.service-card::before { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--accent),var(--accent2)); transform:scaleX(0); transition:transform 0.4s; transform-origin:left; }
+.service-card:hover::before { transform:scaleX(1); }
+.service-card:hover { border-color:rgba(37,99,235,0.3); transform:translateY(-4px); box-shadow:0 16px 50px rgba(0,0,0,0.3); }
+.service-icon-bar { width:36px; height:3px; background:var(--accent); border-radius:2px; margin-bottom:1.2rem; }
+.service-name { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--white); letter-spacing:0.08em; margin-bottom:0.5rem; }
+.service-desc { font-size:0.85rem; color:var(--text-muted); line-height:1.7; margin-bottom:1.3rem; }
+.service-price { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; color:var(--accent2); letter-spacing:0.05em; }
+.service-price span { font-family:'Outfit',sans-serif; font-size:0.75rem; font-weight:400; color:var(--text-dim); margin-left:0.3rem; }
+.service-duration { font-size:0.72rem; color:var(--text-dim); margin-top:0.3rem; letter-spacing:0.06em; }
+
+/* GALLERY */
+#gallery { padding:9rem 5rem; background:var(--bg); }
+.gallery-inner { max-width:1200px; margin:0 auto; }
+.gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.8rem; margin-top:3.5rem; }
+.gallery-item { border-radius:8px; overflow:hidden; position:relative; background:var(--surface); cursor:none; }
+.gallery-item.tall { grid-row:span 2; }
+.gallery-item.wide { grid-column:span 2; }
+.gallery-placeholder { width:100%; min-height:200px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:0.5rem; }
+.gallery-item.tall .gallery-placeholder { min-height:408px; }
+.gallery-item.wide .gallery-placeholder { min-height:200px; }
+.gallery-placeholder-line { width:28px; height:2px; background:var(--accent); border-radius:2px; opacity:0.4; }
+.gallery-placeholder-text { font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-dim); }
+.g1{background:linear-gradient(135deg,#0d1117,#080d1a);}
+.g2{background:linear-gradient(135deg,#111,#0a0a0a);}
+.g3{background:linear-gradient(135deg,#0a0d14,#0d1117);}
+.g4{background:linear-gradient(135deg,#0d1117,#111);}
+.g5{background:linear-gradient(135deg,#080d1a,#0d1117);}
+.g6{background:linear-gradient(135deg,#111,#0a0d14);}
+.g7{background:linear-gradient(135deg,#0a0a0a,#080d1a);}
+.gallery-overlay { position:absolute; inset:0; background:rgba(10,10,10,0); transition:background 0.35s; display:flex; align-items:flex-end; padding:1.2rem; }
+.gallery-item:hover .gallery-overlay { background:rgba(10,10,10,0.65); }
+.gallery-label { font-size:0.78rem; font-weight:600; color:white; letter-spacing:0.06em; opacity:0; transition:opacity 0.35s; }
+.gallery-item:hover .gallery-label { opacity:1; }
+
+/* ABOUT */
+#about { padding:9rem 5rem; background:var(--bg2); border-top:1px solid var(--border); }
+.about-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:7rem; align-items:center; }
+.about-card-main { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:2.5rem; }
+.about-stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:2rem; }
+.about-stat { background:var(--surface2); border-radius:8px; padding:1.2rem; text-align:center; }
+.about-stat-num { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:var(--accent2); letter-spacing:0.05em; line-height:1; }
+.about-stat-label { font-size:0.65rem; color:var(--text-dim); margin-top:0.3rem; letter-spacing:0.1em; text-transform:uppercase; }
+.about-quote { font-style:italic; font-size:0.9rem; color:var(--text-muted); line-height:1.75; padding:1.2rem; border-left:2px solid var(--accent); background:var(--surface2); border-radius:0 6px 6px 0; }
+.about-desc { font-size:1rem; color:var(--text-muted); line-height:1.85; font-weight:300; margin:1.2rem 0 2rem; }
+.team-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.team-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:1.2rem; transition:border-color 0.3s; }
+.team-card:hover { border-color:rgba(37,99,235,0.3); }
+.team-avatar { width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; color:white; margin-bottom:0.8rem; }
+.team-name { font-size:0.9rem; font-weight:600; color:var(--white); margin-bottom:0.2rem; }
+.team-role { font-size:0.72rem; color:var(--text-muted); }
+.team-specialty { font-size:0.7rem; color:var(--accent2); margin-top:0.2rem; }
+
+/* BLOG */
+#blog { padding:9rem 5rem; background:var(--bg); }
+.blog-inner { max-width:1200px; margin:0 auto; }
+.blog-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:1.5rem; margin-top:3.5rem; }
+.blog-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; transition:all 0.35s; cursor:none; }
+.blog-card:hover { transform:translateY(-5px); border-color:rgba(37,99,235,0.25); box-shadow:0 16px 50px rgba(0,0,0,0.3); }
+.blog-thumb { height:180px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.blog-card.featured .blog-thumb { height:240px; }
+.blog-thumb-inner { width:100%; height:100%; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:0.8rem; transition:transform 0.5s; }
+.blog-card:hover .blog-thumb-inner { transform:scale(1.04); }
+.blog-thumb-bar { width:40px; height:3px; background:var(--accent); border-radius:2px; }
+.blog-thumb-label { font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-dim); }
+.blog-category { position:absolute; top:1rem; left:1rem; background:var(--accent); color:white; font-size:0.62rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:0.2rem 0.6rem; border-radius:3px; }
+.blog-info { padding:1.3rem 1.5rem 1.6rem; }
+.blog-date { font-size:0.68rem; color:var(--text-dim); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.5rem; }
+.blog-title { font-family:'Bebas Neue',sans-serif; font-size:1.2rem; color:var(--white); letter-spacing:0.05em; margin-bottom:0.5rem; line-height:1.2; }
+.blog-card.featured .blog-title { font-size:1.6rem; }
+.blog-excerpt { font-size:0.82rem; color:var(--text-muted); line-height:1.65; }
+.blog-read { display:inline-flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:var(--accent2); margin-top:0.8rem; text-decoration:none; letter-spacing:0.04em; transition:gap 0.25s; }
+.blog-card:hover .blog-read { gap:0.7rem; }
+
+/* NEWSLETTER */
+#newsletter { padding:6rem 5rem; background:linear-gradient(135deg,#080d1a,var(--bg2)); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.newsletter-inner { max-width:700px; margin:0 auto; text-align:center; }
+.newsletter-bar { width:48px; height:3px; background:var(--accent); border-radius:2px; margin:0 auto 1.8rem; }
+.newsletter-title { font-family:'Bebas Neue',sans-serif; font-size:3rem; color:var(--white); letter-spacing:0.05em; margin-bottom:0.8rem; }
+.newsletter-desc { font-size:1rem; color:var(--text-muted); font-weight:300; line-height:1.7; margin-bottom:2.5rem; }
+.newsletter-form { display:flex; gap:0.8rem; max-width:480px; margin:0 auto 1rem; }
+.newsletter-input { flex:1; background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:0.85rem 1.2rem; font-family:'Outfit',sans-serif; font-size:0.9rem; color:var(--text); outline:none; transition:border-color 0.25s; }
+.newsletter-input::placeholder { color:var(--text-dim); }
+.newsletter-input:focus { border-color:rgba(37,99,235,0.4); }
+.newsletter-btn { background:var(--accent); color:white; font-family:'Outfit',sans-serif; font-size:0.88rem; font-weight:600; padding:0.85rem 1.6rem; border-radius:6px; border:none; cursor:none; white-space:nowrap; letter-spacing:0.06em; transition:background 0.25s; }
+.newsletter-btn:hover { background:var(--accent2); }
+.newsletter-note { font-size:0.72rem; color:var(--text-dim); }
+
+/* SOCIAL FEED */
+#social { padding:9rem 5rem; background:var(--bg); }
+.social-inner { max-width:1200px; margin:0 auto; }
+.social-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3.5rem; flex-wrap:wrap; gap:1rem; }
+.social-handle { display:flex; align-items:center; gap:0.6rem; font-size:0.88rem; color:var(--text-muted); text-decoration:none; border:1px solid var(--border); padding:0.5rem 1rem; border-radius:50px; transition:all 0.25s; }
+.social-handle:hover { border-color:rgba(37,99,235,0.3); color:var(--accent2); }
+.social-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:0.8rem; }
+.social-post { border-radius:8px; overflow:hidden; position:relative; cursor:none; aspect-ratio:1; }
+.social-post-bg { width:100%; height:100%; display:flex; align-items:center; justify-content:center; transition:transform 0.4s; }
+.social-post-inner { display:flex; flex-direction:column; align-items:center; gap:0.5rem; }
+.social-post-line { width:20px; height:2px; background:rgba(255,255,255,0.2); border-radius:2px; }
+.social-post:hover .social-post-bg { transform:scale(1.06); }
+.social-post-overlay { position:absolute; inset:0; background:rgba(10,10,10,0); transition:background 0.35s; display:flex; align-items:center; justify-content:center; }
+.social-post:hover .social-post-overlay { background:rgba(10,10,10,0.7); }
+.social-likes { font-size:0.78rem; color:white; font-weight:600; opacity:0; transition:opacity 0.35s; }
+.social-post:hover .social-likes { opacity:1; }
+.sp1{background:linear-gradient(135deg,#0d1117,#080d1a);}
+.sp2{background:linear-gradient(135deg,#111,#0a0a0a);}
+.sp3{background:linear-gradient(135deg,#0a0d14,#0d1117);}
+.sp4{background:linear-gradient(135deg,#080d1a,#111);}
+.sp5{background:linear-gradient(135deg,#0d1117,#0a0d14);}
+
+/* REVIEWS */
+#reviews { padding:9rem 5rem; background:var(--bg2); border-top:1px solid var(--border); }
+.reviews-inner { max-width:1200px; margin:0 auto; }
+.reviews-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3.5rem; flex-wrap:wrap; gap:1rem; }
+.rating-badge { display:flex; align-items:center; gap:1rem; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1rem 1.5rem; }
+.rating-num { font-family:'Bebas Neue',sans-serif; font-size:3rem; color:var(--accent2); line-height:1; }
+.rating-stars { color:var(--accent2); font-size:1rem; letter-spacing:0.05em; }
+.rating-count { font-size:0.75rem; color:var(--text-muted); margin-top:0.2rem; }
+.reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+.review-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.8rem; transition:all 0.3s; }
+.review-card:hover { transform:translateY(-4px); border-color:rgba(37,99,235,0.2); box-shadow:0 12px 40px rgba(0,0,0,0.3); }
+.review-stars { color:var(--accent2); font-size:0.85rem; margin-bottom:1rem; letter-spacing:0.08em; }
+.review-text { font-size:0.88rem; color:var(--text-muted); line-height:1.75; margin-bottom:1.5rem; font-style:italic; }
+.review-author { display:flex; align-items:center; gap:0.8rem; }
+.review-avatar { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem; color:white; flex-shrink:0; }
+.review-name { font-size:0.88rem; font-weight:600; color:var(--white); }
+.review-service { font-size:0.7rem; color:var(--text-dim); margin-top:0.1rem; }
+
+/* BOOKING */
+#booking { padding:9rem 5rem; background:var(--bg); }
+.booking-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:start; }
+.contact-details { display:flex; flex-direction:column; gap:1.2rem; margin:2rem 0; }
+.contact-detail { display:flex; align-items:center; gap:1rem; }
+.detail-icon { width:42px; height:42px; background:rgba(37,99,235,0.1); border:1px solid rgba(37,99,235,0.2); border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.detail-icon-inner { width:16px; height:16px; border:2px solid var(--accent2); border-radius:3px; }
+.detail-label { font-size:0.68rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim); margin-bottom:0.15rem; }
+.detail-value { font-size:0.92rem; color:var(--text); }
+.hours-table { width:100%; border-collapse:collapse; }
+.hours-table tr { border-bottom:1px solid var(--border); }
+.hours-table td { padding:0.6rem 0; font-size:0.83rem; color:var(--text-muted); }
+.hours-table td:last-child { text-align:right; color:var(--accent2); }
+.booking-form { display:flex; flex-direction:column; gap:1.1rem; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.form-group { display:flex; flex-direction:column; gap:0.4rem; }
+.form-group label { font-size:0.72rem; font-weight:500; color:var(--text-muted); letter-spacing:0.08em; text-transform:uppercase; }
+.form-group input, .form-group select, .form-group textarea { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:0.8rem 1rem; font-family:'Outfit',sans-serif; font-size:0.9rem; color:var(--text); outline:none; transition:border-color 0.25s; width:100%; }
+.form-group input::placeholder, .form-group textarea::placeholder { color:var(--text-dim); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:rgba(37,99,235,0.4); }
+select option { background:var(--surface2); }
+.form-group textarea { resize:vertical; min-height:90px; }
+.form-submit { background:var(--accent); color:white; font-family:'Outfit',sans-serif; font-size:0.92rem; font-weight:600; padding:0.9rem 2rem; border-radius:4px; border:none; cursor:none; width:100%; letter-spacing:0.06em; transition:background 0.25s, transform 0.2s; }
+.form-submit:hover { background:var(--accent2); transform:translateY(-2px); }
+
+/* FOOTER */
+footer { background:#070707; padding:3.5rem 5rem; border-top:1px solid var(--border); }
+.footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+.footer-brand-name { font-family:'Bebas Neue',sans-serif; font-size:1.4rem; color:var(--white); letter-spacing:0.12em; margin-bottom:0.3rem; }
+.footer-brand-name span { color:var(--accent2); }
+  .footer-brand-sub { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-dim); margin-bottom:1rem; }
+  /* Broomfield local SEO */
+.footer-brand-desc { font-size:0.82rem; color:var(--text-muted); line-height:1.7; font-weight:300; }
+.footer-col-title { font-size:0.72rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-muted); margin-bottom:1.2rem; }
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:0.6rem; }
+.footer-links a { font-size:0.82rem; color:var(--text-dim); text-decoration:none; transition:color 0.25s; }
+.footer-links a:hover { color:var(--text-muted); }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:2rem; border-top:1px solid var(--border); flex-wrap:wrap; gap:1rem; }
+.footer-copy { font-size:0.75rem; color:var(--text-dim); }
+.footer-seo { font-size:0.7rem; color:var(--text-dim); }
+
+/* SCROLL REVEAL */
+.reveal { opacity:0; transform:translateY(30px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* MOBILE */
+@media (max-width:900px) {
+  nav, nav.scrolled { padding:1rem 1.5rem; }
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .hero-inner { grid-template-columns:1fr; padding:7rem 1.5rem 4rem; gap:3rem; }
+  .hero-right { display:none; }
+  #services, #gallery, #about, #blog, #newsletter, #social, #reviews, #booking { padding:5rem 1.5rem; }
+  .services-grid, .reviews-grid { grid-template-columns:1fr; }
+  .gallery-grid { grid-template-columns:repeat(2,1fr); }
+  .gallery-item.wide, .gallery-item.tall { grid-column:span 1; grid-row:span 1; }
+  .gallery-item.tall .gallery-placeholder { min-height:200px; }
+  .about-inner, .booking-inner { grid-template-columns:1fr; gap:3rem; }
+  .blog-grid { grid-template-columns:1fr; }
+  .newsletter-form { flex-direction:column; }
+  .social-grid { grid-template-columns:repeat(3,1fr); }
+  .form-row { grid-template-columns:1fr; }
+  .footer-top { grid-template-columns:1fr 1fr; gap:2rem; }
+  .footer-bottom { flex-direction:column; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LIVE CHAT -->
+<div class="chat-widget">
+  <div class="chat-popup" id="chatPopup">
+    <div class="chat-header">
+      <div class="chat-avatar"><div class="chat-avatar-icon"></div></div>
+      <div><div class="chat-name">Marcus — Blade & Stone</div><div class="chat-status">Online now</div></div>
+    </div>
+    <div class="chat-body">
+      <div class="chat-msg">Hey! Welcome to Blade & Stone. Ready to book or have a question?</div>
+      <div class="chat-msg blue">We have openings today at 2pm and 4pm. Want to grab a slot?</div>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" placeholder="Type a message..." type="text">
+      <button class="chat-send">Send</button>
+    </div>
+  </div>
+  <button class="chat-btn" onclick="toggleChat()">
+    <div class="chat-btn-icon"><span></span><span></span><span style="width:10px;"></span></div>
+  </button>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" onclick="toggleMenu()">X</button>
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#blog" onclick="toggleMenu()">Blog</a>
+  <a href="#booking" class="mob-book" onclick="toggleMenu()">Book Now</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-main">Blade <span>&</span> Stone</div>
+    <div class="nav-logo-sub">Broomfield's Premier Barbershop</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#booking" class="nav-book">Book Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Est. 2012 — Broomfield, Colorado</div>
+      <h1 class="hero-title">Sharp Cuts.<br><span class="blue">Cleaner</span><br>You.</h1>
+      <p class="hero-desc">Broomfield's most trusted barbershop. Expert fades, classic shaves, and beard sculpting by barbers who actually give a damn about their craft.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn-primary">Book Your Cut</a>
+        <a href="#services" class="btn-ghost">See Pricing</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div style="position:relative;">
+        <div class="hero-card">
+          <div class="barber-pole">
+            <div class="pole"></div>
+            <div><div class="pole-title">Book Online</div><div class="pole-sub">Fast & Easy Scheduling</div></div>
+          </div>
+          <div class="next-slot">
+            <div><div class="slot-label">Next Available</div><div class="slot-time">Today — 2:00 PM</div></div>
+            <div class="slot-badge">Open</div>
+          </div>
+          <div class="next-slot">
+            <div><div class="slot-label">Also Available</div><div class="slot-time">Today — 4:30 PM</div></div>
+            <div class="slot-badge">Open</div>
+          </div>
+          <div class="barbers-row">
+            <div class="barber-chip"><div class="barber-dot"></div><div class="barber-name">Marcus</div></div>
+            <div class="barber-chip"><div class="barber-dot"></div><div class="barber-name">James</div></div>
+            <div class="barber-chip"><div class="barber-dot busy"></div><div class="barber-name">Tyler</div></div>
+          </div>
+          <button class="book-now-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Reserve Your Slot</button>
+        </div>
+        <div class="float-review">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-txt">Best fade in Portland.</div>
+          <div class="review-src">Google · 2 days ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="reveal">
+      <p class="section-tag">What We Do</p>
+      <h2 class="section-title">Our <em>Services</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon-bar"></div><div class="service-name">Signature Cut</div><div class="service-desc">Full consultation, precision cut, hot towel neck clean, and styling. The complete treatment.</div><div class="service-price">$45 <span>/ 45 min</span></div><div class="service-duration">Includes wash and style</div></div>
+      <div class="service-card reveal"><div class="service-icon-bar"></div><div class="service-name">Hot Towel Shave</div><div class="service-desc">Classic straight razor shave with pre-shave oil, hot towels, lather, and post-shave balm.</div><div class="service-price">$55 <span>/ 50 min</span></div><div class="service-duration">Traditional straight razor</div></div>
+      <div class="service-card reveal"><div class="service-icon-bar"></div><div class="service-name">Beard Sculpt</div><div class="service-desc">Full beard shaping, line work, and detailing. Tailored to your face shape and style.</div><div class="service-price">$35 <span>/ 30 min</span></div><div class="service-duration">Includes beard oil finish</div></div>
+      <div class="service-card reveal"><div class="service-icon-bar"></div><div class="service-name">Cut + Shave Combo</div><div class="service-desc">The full Blade & Stone experience. Signature cut followed by hot towel shave.</div><div class="service-price">$85 <span>/ 80 min</span></div><div class="service-duration">Best value package</div></div>
+      <div class="service-card reveal"><div class="service-icon-bar"></div><div class="service-name">Kids Cut</div><div class="service-desc">Haircuts for boys 12 and under. Patient barbers, great results. First cut certificate included.</div><div class="service-price">$28 <span>/ 30 min</span></div><div class="service-duration">Ages 12 and under</div></div>
+      <div class="service-card reveal"><div class="service-icon-bar"></div><div class="service-name">Gift Cards</div><div class="service-desc">Give the gift of a great haircut. Available in any amount. Never expires.</div><div class="service-price">Any <span>amount</span></div><div class="service-duration">Perfect for any occasion</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <div class="reveal">
+      <p class="section-tag">Our Work</p>
+      <h2 class="section-title">The <em>Portfolio</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item tall g1"><div class="gallery-placeholder"><div class="gallery-placeholder-line"></div><div class="gallery-placeholder-text">Fade Cut</div></div><div class="gallery-overlay"><div class="gallery-label">Classic Fade</div></div></div>
+      <div class="gallery-item g2"><div class="gallery-placeholder"><div class="gallery-placeholder-line"></div><div class="gallery-placeholder-text">Hot Shave</div></div><div class="gallery-overlay"><div class="gallery-label">Hot Towel Shave</div></div></div>
+      <div class="gallery-item g3"><div class="gallery-placeholder"><div class="gallery-placeholder-line"></div><div class="gallery-placeholder-text">Beard Work</div></div><div class="gallery-overlay"><div class="gallery-label">Beard Sculpt</div></div></div>
+      <div class="gallery-item wide g4"><div class="gallery-placeholder" style="flex-direction:row;gap:1.5rem;"><div class="gallery-placeholder-line"></div><div class="gallery-placeholder-text">Before & After</div><div class="gallery-placeholder-line"></div></div><div class="gallery-overlay"><div class="gallery-label">Transformation</div></div></div>
+      <div class="gallery-item g5"><div class="gallery-placeholder"><div class="gallery-placeholder-line"></div><div class="gallery-placeholder-text">Skin Fade</div></div><div class="gallery-overlay"><div class="gallery-label">Skin Fade</div></div></div>
+      <div class="gallery-item g6"><div class="gallery-placeholder"><div class="gallery-placeholder-line"></div><div class="gallery-placeholder-text">Line Up</div></div><div class="gallery-overlay"><div class="gallery-label">Clean Line Up</div></div></div>
+      <div class="gallery-item g7"><div class="gallery-placeholder"><div class="gallery-placeholder-line"></div><div class="gallery-placeholder-text">Full Beard</div></div><div class="gallery-overlay"><div class="gallery-label">Full Beard Trim</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-card-main">
+        <div class="about-stats">
+          <div class="about-stat"><div class="about-stat-num">12+</div><div class="about-stat-label">Years Open</div></div>
+          <div class="about-stat"><div class="about-stat-num">4.9</div><div class="about-stat-label">Google Rating</div></div>
+          <div class="about-stat"><div class="about-stat-num">8K+</div><div class="about-stat-label">Clients Served</div></div>
+          <div class="about-stat"><div class="about-stat-num">4</div><div class="about-stat-label">Master Barbers</div></div>
+        </div>
+        <div class="about-quote">"A great haircut is not just about the cut — it's about how you walk out feeling. That's what we chase every single day."<br><br><strong style="color:var(--accent2);font-size:0.8rem;">— Marcus, Founder</strong></div>
+        <div style="margin-top:1.5rem;">
+          <div class="section-tag" style="margin-bottom:1rem;">Meet the Team</div>
+          <div class="team-grid">
+            <div class="team-card"><div class="team-avatar">M</div><div class="team-name">Marcus</div><div class="team-role">Founder & Head Barber</div><div class="team-specialty">Fades & Classic Cuts</div></div>
+            <div class="team-card"><div class="team-avatar">J</div><div class="team-name">James</div><div class="team-role">Senior Barber</div><div class="team-specialty">Hot Towel & Shaves</div></div>
+            <div class="team-card"><div class="team-avatar">T</div><div class="team-name">Tyler</div><div class="team-role">Barber</div><div class="team-specialty">Beard Sculpting</div></div>
+            <div class="team-card"><div class="team-avatar">R</div><div class="team-name">Rosa</div><div class="team-role">Barber</div><div class="team-specialty">Textured Hair</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="section-tag">Our Story</p>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">More Than<br>a <em>Haircut</em></h2>
+      <p class="about-desc">Blade & Stone started in 2012 with one barber chair and a belief that men deserve a barbershop that takes the craft seriously. No distractions. No shortcuts. Just skilled hands, quality product, and a shop where you actually look forward to your appointment.</p>
+      <p class="about-desc">Twelve years later we are still on NW 23rd, still sharpening our blades the same way, and still treating every client like they are our only one that day.</p>
+      <div style="display:flex;flex-direction:column;gap:1rem;margin-top:2rem;">
+        <div style="display:flex;gap:1rem;align-items:flex-start;">
+          <div style="width:36px;height:36px;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;"><div style="width:14px;height:2px;background:var(--accent2);border-radius:2px;"></div></div>
+          <div><div style="font-size:0.9rem;font-weight:600;color:var(--white);margin-bottom:0.2rem;">Master Barbers Only</div><div style="font-size:0.83rem;color:var(--text-muted);line-height:1.6;">Every barber on our team has 5+ years of experience and ongoing training.</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;">
+          <div style="width:36px;height:36px;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;"><div style="width:14px;height:2px;background:var(--accent2);border-radius:2px;"></div></div>
+          <div><div style="font-size:0.9rem;font-weight:600;color:var(--white);margin-bottom:0.2rem;">Premium Products</div><div style="font-size:0.83rem;color:var(--text-muted);line-height:1.6;">We use only top-shelf grooming products. Nothing cheap ever touches your hair.</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;">
+          <div style="width:36px;height:36px;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;"><div style="width:14px;height:2px;background:var(--accent2);border-radius:2px;"></div></div>
+          <div><div style="font-size:0.9rem;font-weight:600;color:var(--white);margin-bottom:0.2rem;">Walk-Ins Welcome</div><div style="font-size:0.83rem;color:var(--text-muted);line-height:1.6;">No appointment? No problem. We keep slots open for walk-ins every day.</div></div>
+        </div>
+      </div>
+      <div style="margin-top:2.5rem;"><a href="#booking" class="btn-primary">Book with Us</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="blog-inner">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:3.5rem;">
+      <div><p class="section-tag">The Blade & Stone Blog</p><h2 class="section-title">Grooming <em>Guides</em></h2></div>
+      <a href="#blog" style="font-size:0.85rem;color:var(--text-muted);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px;">All Articles</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card featured reveal">
+        <div class="blog-thumb">
+          <div class="blog-thumb-inner" style="background:linear-gradient(135deg,#080d1a,#0a0a0a);">
+            <div class="blog-thumb-bar"></div>
+            <div class="blog-thumb-label">Featured Post</div>
+          </div>
+          <div class="blog-category">Haircare</div>
+        </div>
+        <div class="blog-info">
+          <div class="blog-date">May 8, 2026</div>
+          <div class="blog-title">The 5 Fade Styles Every Man Should Know in 2026</div>
+          <div class="blog-excerpt">From the skin fade to the mid drop, the definitive breakdown of every fade worth knowing and which one suits your face shape.</div>
+          <a href="#blog" class="blog-read">Read Article</a>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-thumb">
+          <div class="blog-thumb-inner" style="background:linear-gradient(135deg,#0d1117,#0a0a0a);">
+            <div class="blog-thumb-bar"></div>
+            <div class="blog-thumb-label">Shaving Guide</div>
+          </div>
+          <div class="blog-category">Shaving</div>
+        </div>
+        <div class="blog-info">
+          <div class="blog-date">Apr 22, 2026</div>
+          <div class="blog-title">Why Hot Towel Shaves Are Worth Every Penny</div>
+          <div class="blog-excerpt">The ritual, the technique, and why it's better for your skin than anything in your bathroom cabinet.</div>
+          <a href="#blog" class="blog-read">Read</a>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-thumb">
+          <div class="blog-thumb-inner" style="background:linear-gradient(135deg,#0a0d14,#0a0a0a);">
+            <div class="blog-thumb-bar"></div>
+            <div class="blog-thumb-label">Beard Guide</div>
+          </div>
+          <div class="blog-category">Beard</div>
+        </div>
+        <div class="blog-info">
+          <div class="blog-date">Apr 10, 2026</div>
+          <div class="blog-title">How to Fix a Patchy Beard</div>
+          <div class="blog-excerpt">Most men give up too early. Here's what's actually going on and how to work with what you've got.</div>
+          <a href="#blog" class="blog-read">Read</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="newsletter-inner reveal">
+    <div class="newsletter-bar"></div>
+    <h2 class="newsletter-title">Stay Sharp</h2>
+    <p class="newsletter-desc">Get grooming tips, exclusive offers, and first access to new appointment slots. No spam, just good stuff.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="your@email.com">
+      <button class="newsletter-btn">Subscribe</button>
+    </div>
+    <p class="newsletter-note">Join 1,200+ subscribers. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<!-- SOCIAL FEED -->
+<section id="social">
+  <div class="social-inner">
+    <div class="social-header reveal">
+      <div><p class="section-tag">Follow Along</p><h2 class="section-title">@blade<em>andstone</em></h2></div>
+      <a href="#social" class="social-handle">Follow on Instagram</a>
+    </div>
+    <div class="social-grid reveal">
+      <div class="social-post"><div class="social-post-bg sp1"><div class="social-post-inner"><div class="social-post-line"></div><div class="social-post-line" style="width:28px;"></div></div></div><div class="social-post-overlay"><div class="social-likes">284 likes</div></div></div>
+      <div class="social-post"><div class="social-post-bg sp2"><div class="social-post-inner"><div class="social-post-line"></div><div class="social-post-line" style="width:28px;"></div></div></div><div class="social-post-overlay"><div class="social-likes">412 likes</div></div></div>
+      <div class="social-post"><div class="social-post-bg sp3"><div class="social-post-inner"><div class="social-post-line"></div><div class="social-post-line" style="width:28px;"></div></div></div><div class="social-post-overlay"><div class="social-likes">198 likes</div></div></div>
+      <div class="social-post"><div class="social-post-bg sp4"><div class="social-post-inner"><div class="social-post-line"></div><div class="social-post-line" style="width:28px;"></div></div></div><div class="social-post-overlay"><div class="social-likes">521 likes</div></div></div>
+      <div class="social-post"><div class="social-post-bg sp5"><div class="social-post-inner"><div class="social-post-line"></div><div class="social-post-line" style="width:28px;"></div></div></div><div class="social-post-overlay"><div class="social-likes">376 likes</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header reveal">
+      <div><p class="section-tag">What Clients Say</p><h2 class="section-title">Client <em>Reviews</em></h2></div>
+      <div class="rating-badge"><div class="rating-num">4.9</div><div><div class="rating-stars">★★★★★</div><div class="rating-count">Based on 340+ reviews</div></div></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal"><div class="review-stars">★★★★★</div><p class="review-text">"Marcus has been cutting my hair for 4 years. Now that he has his own place I'm never going anywhere else. The hot towel shave alone is worth it."</p><div class="review-author"><div class="review-avatar">JK</div><div><div class="review-name">Jake K.</div><div class="review-service">Cut + Shave Combo · Regular Client</div></div></div></div>
+      <div class="review-card reveal"><div class="review-stars">★★★★★</div><p class="review-text">"First time ever actually looking forward to getting a haircut. Tyler took his time, asked the right questions, and gave me the cleanest fade I've had in years."</p><div class="review-author"><div class="review-avatar">DM</div><div><div class="review-name">Derek M.</div><div class="review-service">Signature Cut · New Client</div></div></div></div>
+      <div class="review-card reveal"><div class="review-stars">★★★★★</div><p class="review-text">"Brought my 7-year-old in for his first real haircut. James was incredible with him — patient, funny, and delivered a genuinely great cut. We have been back four times since."</p><div class="review-author"><div class="review-avatar">SR</div><div><div class="review-name">Steve R.</div><div class="review-service">Kids Cut · Regular Client</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="reveal">
+      <p class="section-tag">Get In Touch</p>
+      <h2 class="section-title">Book Your<br><em>Appointment</em></h2>
+      <p style="font-size:1rem;color:var(--text-muted);line-height:1.75;font-weight:300;margin:1rem 0;">Walk-ins welcome — but if you want to guarantee your spot with your preferred barber, book ahead.</p>
+      <div class="contact-details">
+        <div class="contact-detail">        <div class="detail-icon"><div class="detail-icon-inner"></div></div><div><div class="detail-label">Address</div><div class="detail-value">1204 Miramonte Blvd, Broomfield, CO 80021</div></div></div>
+        <div class="contact-detail"><div class="detail-icon"><div class="detail-icon-inner"></div></div><div><div class="detail-label">Phone</div><div class="detail-value">(720) 555-0182</div></div></div>
+        <div class="contact-detail"><div class="detail-icon"><div class="detail-icon-inner"></div></div><div><div class="detail-label">Email</div><div class="detail-value">book@bladeandstone.com</div></div></div>
+      </div>
+      <div>
+        <div class="section-tag" style="margin-bottom:1rem;">Hours</div>
+        <table class="hours-table">
+          <tr><td>Monday – Friday</td><td>9am – 7pm</td></tr>
+          <tr><td>Saturday</td><td>8am – 6pm</td></tr>
+          <tr><td>Sunday</td><td>10am – 4pm</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="section-tag" style="margin-bottom:1.5rem;">Reserve Your Spot</p>
+      <div class="booking-form">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Jake"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+        </div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="(503) 555-0000"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="jake@email.com"></div>
+        <div class="form-group"><label>Service</label>
+          <select><option value="" disabled selected>Choose a service</option><option>Signature Cut — $45</option><option>Hot Towel Shave — $55</option><option>Beard Sculpt — $35</option><option>Cut + Shave Combo — $85</option><option>Kids Cut — $28</option></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Preferred Barber</label><select><option value="" disabled selected>No preference</option><option>Marcus</option><option>James</option><option>Tyler</option><option>Rosa</option></select></div>
+          <div class="form-group"><label>Date</label><input type="date"></div>
+        </div>
+        <div class="form-group"><label>Preferred Time</label>
+          <select><option value="" disabled selected>Select a time</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option></select>
+        </div>
+        <div class="form-group"><label>Notes</label><textarea placeholder="Anything we should know? Style reference, preferred barber notes..."></textarea></div>
+        <button class="form-submit">Request Appointment</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Blade <span>&</span> Stone</div>
+      <div class="footer-brand-sub">Portland's Premier Barbershop</div>
+      <p class="footer-brand-desc">Master barbers, premium products, and a shop that actually respects your time. Est. 2012 in Broomfield, CO.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Signature Cut</a></li>
+        <li><a href="#services">Hot Towel Shave</a></li>
+        <li><a href="#services">Beard Sculpt</a></li>
+        <li><a href="#services">Cut + Shave Combo</a></li>
+        <li><a href="#services">Kids Cut</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Explore</div>
+      <ul class="footer-links">
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#booking">Book Now</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="#social">Instagram</a></li>
+        <li><a href="#social">Facebook</a></li>
+        <li><a href="#social">Google</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Blade & Stone Barbershop. All rights reserved.</p>
+    <p class="footer-seo">1204 Miramonte Blvd, Broomfield, CO 80021 · (720) 555-0182 · book@bladeandstone.com</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+  function toggleMenu() {
+    const m = document.getElementById('mobileMenu');
+    m.classList.toggle('open');
+    document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function toggleChat() {
+    document.getElementById('chatPopup').classList.toggle('open');
+  }
+
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+  });
+  (function animRing() {
+    rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a,button,input,select,textarea,.gallery-item,.blog-card,.service-card,.review-card').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('active'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('active'));
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold:0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if(!target) return;
+      e.preventDefault();
+      const m = document.getElementById('mobileMenu');
+      if(m.classList.contains('open')) { m.classList.remove('open'); document.body.style.overflow=''; }
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior:'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
